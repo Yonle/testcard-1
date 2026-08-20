@@ -3,8 +3,8 @@ const AudioTest = (() => {
     let master = null;
     let running = false;
 
-    const PHASE_1 = 60;
-    const PHASE_2 = 50;
+    const PHASE_1 = 80;
+    const PHASE_2 = 56;
     const CYCLE_LENGTH = PHASE_1 + PHASE_2;
 
     /*
@@ -55,7 +55,7 @@ function phase1(start) {
     const loudGain = 0.8;
 
     /*
-     * 0 - 30 seconds
+     * 0 - 32 seconds
      *
      * Alternates:
      *
@@ -65,7 +65,7 @@ function phase1(start) {
      * Every second is a completely new oscillator,
      * giving us the intentional hard clip.
      */
-    for (let i = 0; i < 30; i++) {
+    for (let i = 0; i < 32; i++) {
         const pan = (i % 2 === 0) ? -1 : 1;
 
         oneSecond(
@@ -77,9 +77,9 @@ function phase1(start) {
     }
 
     /*
-     * 30 - 40: LOUD 1 kHz
+     * 32 - 48: LOUD 1 kHz
      */
-    for (let i = 30; i < 40; i++) {
+    for (let i = 32; i < 48; i++) {
         oneSecond(
             start + i,
             1000,
@@ -89,9 +89,9 @@ function phase1(start) {
     }
 
     /*
-     * 40 - 50: LOUD 2 kHz
+     * 48 - 64: LOUD 2 kHz
      */
-    for (let i = 40; i < 50; i++) {
+    for (let i = 48; i < 64; i++) {
         oneSecond(
             start + i,
             2000,
@@ -101,9 +101,9 @@ function phase1(start) {
     }
 
     /*
-     * 50 - 60: LOUD 1 kHz
+     * 64 - 80: LOUD 1 kHz
      */
-    for (let i = 50; i < 60; i++) {
+    for (let i = 64; i < 80; i++) {
         oneSecond(
             start + i,
             1000,
@@ -117,12 +117,12 @@ function phase1(start) {
         const gain = 0.35;
 
         /*
-         * 0 - 30:
+         * 0 - 32:
          * 100 + 250 + 500 Hz
          *
          * Every second is independently restarted.
          */
-        for (let i = 0; i < 30; i++) {
+        for (let i = 0; i < 32; i++) {
             oneSecondMulti(
                 start + i,
                 [100, 250, 500],
@@ -132,23 +132,23 @@ function phase1(start) {
         }
 
         /*
-         * 30 - 40:
-         * 50 Hz
+         * 32 - 40:
+         * 100 + 200 Hz
          */
-        for (let i = 30; i < 40; i++) {
-            oneSecond(
+        for (let i = 32; i < 40; i++) {
+            oneSecondMulti(
                 start + i,
-                100,
+                [100, 200],
                 gain,
                 0
             );
         }
 
         /*
-         * 40 - 50:
+         * 40 - 56:
          * Back to 100 + 250 + 500 Hz
          */
-        for (let i = 40; i < 50; i++) {
+        for (let i = 40; i < 56; i++) {
             oneSecondMulti(
                 start + i,
                 [100, 250, 500],
