@@ -1,0 +1,20 @@
+## moving testcard
+
+a lightweight moving testcard.
+
+![the frame pattern](testcard_pattern.png)
+
+crazy pattern, i know.
+
+it's mostly designed for seeing how much compression artifacts one could get.
+this is designed for 1920x1080p60.
+
+it can be used for OBS browser plugin.
+
+https://yonle.github.io/testcard-1/
+
+## how it works?
+
+it initially [generate the testcard](testcard.js), before then we just shift the result in `<canvas>` by making it go from bottom to top right.
+
+given that we use `<canvas>`, the processing it takes shouldn't be much as the testcard is only drawn once before then it's just moving stuff.
