@@ -18,3 +18,5 @@ https://yonle.github.io/testcard-1/
 it initially [generate the testcard](testcard.js), before then we just shift the result in `<canvas>` by making it go from bottom to top right.
 
 given that we use `<canvas>`, the processing it takes shouldn't be much as the testcard is only drawn once before then it's just moving stuff.
+
+and yes. it also has it's own design of oscillator 1 khz tone, which you will need an autoplay to be toggled on so it works.
