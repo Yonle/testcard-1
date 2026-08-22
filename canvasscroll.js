@@ -1,4 +1,4 @@
-function startCanvasScroll(canvas, speed = 30) {
+function startCanvasScroll(canvas, fps = 24000 / 1001, pixelsPerFrame = 6) {
     const ctx = canvas.getContext("2d");
 
     const W = canvas.width;
@@ -12,32 +12,34 @@ function startCanvasScroll(canvas, speed = 30) {
     const bufferCtx = buffer.getContext("2d");
     bufferCtx.drawImage(canvas, 0, 0);
 
+    // Convert pixels/frame → pixels/second.
+    const speed = pixelsPerFrame * fps;
+
     let offsetX = 0;
     let offsetY = 0;
-
     let lastTime = performance.now();
 
     function frame(now) {
-        const delta = (now - lastTime) / 1000;
+        // Real elapsed time in seconds.
+        const delta = Math.min((now - lastTime) / 1000, 0.1);
         lastTime = now;
 
-        // Move toward the TOP-RIGHT.
+        // Move toward the top-right.
         offsetX += speed * delta;
         offsetY -= speed * delta;
 
-        // Wrap horizontally.
-        offsetX %= W;
+        // Wrap into a positive range.
+        if (offsetX >= W) {
+            offsetX -= W;
+        }
 
-        // Wrap vertically.
-        offsetY %= H;
+        if (offsetY <= -H) {
+            offsetY += H;
+        }
 
         ctx.clearRect(0, 0, W, H);
 
-        // Draw the 3x3 wrapped copies.
-        //
-        // This guarantees the canvas is completely covered
-        // regardless of the current offset.
-
+        // Draw wrapped copies.
         for (let x = -W; x <= W; x += W) {
             for (let y = -H; y <= H; y += H) {
                 ctx.drawImage(

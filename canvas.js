@@ -6,5 +6,5 @@ canvas.height = 1080;
 drawTestCard(canvas);
 
 if (location.hash != "#static") {
-	startCanvasScroll(canvas, 200);
+	startCanvasScroll(canvas, 24000 / 1001, 6);
 }
