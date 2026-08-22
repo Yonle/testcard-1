@@ -9,7 +9,7 @@ crazy pattern, i know.
 it's mostly designed for seeing how much compression artifacts one could get.
 this is designed for 1920x1080p60.
 
-it can be used for OBS browser plugin (however you must explicitly set the custom FPS of the scene to `60`, otherwise it won't play nicely).
+it can be used with OBS browser plugin.
 
 https://yonle.github.io/testcard-1/
 
