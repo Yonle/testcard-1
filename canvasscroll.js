@@ -5,9 +5,7 @@ function startCanvasScroll(canvas, fps = 24000 / 1001, pixelsPerFrame = 6) {
     const H = canvas.height;
 
     // Snapshot the current canvas content.
-    const buffer = document.createElement("canvas");
-    buffer.width = W;
-    buffer.height = H;
+    const buffer = new OffscreenCanvas(W, H)
 
     const bufferCtx = buffer.getContext("2d");
     bufferCtx.drawImage(canvas, 0, 0);
